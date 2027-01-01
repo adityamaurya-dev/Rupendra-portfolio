@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #05070b;
+  --surface-navy: #0a1120;
+  --surface-glass: rgba(10, 17, 32, 0.58);
+  --border-subtle: rgba(148, 166, 190, 0.14);
+  --border-glow: rgba(8, 123, 255, 0.38);
+  --electric: #087bff;
+  --cyan: #00d9ff;
+  --text-primary: #f1f6fd;
+  --text-secondary: #a5b6cd;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Lenis recommended smooth scroll integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05070b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #087bff 0%, #00d9ff 100%);
+  border-radius: 999px;
+}
+
+/* Glass panel surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 22, 40, 0.68) 0%,
+    rgba(7, 11, 20, 0.56) 100%
+  );
+  border: 1px solid rgba(148, 166, 190, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 64px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+}
+.glass-panel-hover:hover {
+  border-color: rgba(0, 217, 255, 0.36);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.9), 0 0 36px -14px rgba(8, 123, 255, 0.42),
+    inset 0 1px 0 rgba(0, 217, 255, 0.18);
+}
+
+/* Subtle futuristic medical grid backdrop */
+.med-grid {
+  background-image:
+    linear-gradient(to right, rgba(8, 123, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 123, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Fine film grain overlay (non-interactive) */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.25;
+}
+
+/* Scanning laser line */
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+.animate-scan-sweep {
+  animation: scanSweep 5.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-slow-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.animate-slow-spin-reverse {
+  animation: slowSpinReverse 52s linear infinite;
+}
+
+@keyframes pulseLine {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.1);
+  }
+}
+.animate-pulse-line {
+  animation: pulseLine 2.4s ease-in-out infinite;
+}
+
+@keyframes floatSubtle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+.animate-float-subtle {
+  animation: floatSubtle 7s ease-in-out infinite;
+}
+
+/* Gradient headline text */
+.text-radiant {
+  background: linear-gradient(120deg, #ffffff 0%, #dceeff 48%, #00d9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-electric-cyan {
+  background: linear-gradient(90deg, #087bff 0%, #00d9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom cursor hiding only when fine pointer JS adds .has-custom-cursor */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor label {
+    cursor: none;
+  }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
